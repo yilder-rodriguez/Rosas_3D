@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Un regalo para ti ✿</title>
+  <meta name="description" content="Un ramo de flores en 3D hecho con código." />
+  <meta name="theme-color" content="#07060b" />
+
+  <!-- Tipografías -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=JetBrains+Mono:wght@300;500&family=Inter:wght@300;400;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/estilos.css" />
+</head>
+<body>
+
+  <!-- ===================== FONDO ANIMADO ===================== -->
+  <div class="fondo" aria-hidden="true">
+    <div class="aurora aurora--1"></div>
+    <div class="aurora aurora--2"></div>
+    <div class="aurora aurora--3"></div>
+    <div class="ruido"></div>
+    <div id="chispas" class="chispas"></div>
+  </div>
+
+  <!-- ===================== INTRO / REGALO ===================== -->
+  <section id="intro" class="intro">
+    <div class="tarjeta">
+      <span class="tarjeta__etiqueta">✦ tienes un regalo ✦</span>
+
+      <!-- Regalo dibujado en SVG -->
+      <div class="regalo" id="regalo" aria-hidden="true">
+        <svg viewBox="0 0 120 120">
+          <defs>
+            <linearGradient id="gCaja" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ff7aa8" />
+              <stop offset="1" stop-color="#b3215a" />
+            </linearGradient>
+            <linearGradient id="gCinta" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ffe3a3" />
+              <stop offset="1" stop-color="#e0a23a" />
+            </linearGradient>
+          </defs>
+          <g class="regalo__tapa">
+            <path d="M44 30 C30 10, 14 26, 58 34" fill="none" stroke="url(#gCinta)" stroke-width="6" stroke-linecap="round" />
+            <path d="M76 30 C90 10, 106 26, 62 34" fill="none" stroke="url(#gCinta)" stroke-width="6" stroke-linecap="round" />
+            <rect x="18" y="34" width="84" height="20" rx="4" fill="url(#gCaja)" />
+            <rect x="53" y="34" width="14" height="20" fill="url(#gCinta)" />
+          </g>
+          <rect x="24" y="54" width="72" height="50" rx="4" fill="url(#gCaja)" opacity=".92" />
+          <rect x="53" y="54" width="14" height="50" fill="url(#gCinta)" />
+        </svg>
+      </div>
+
+      <h1 class="tarjeta__titulo">
+        <span class="tarjeta__para">Para</span>
+        <span id="txtPara" class="tarjeta__nombre">ti</span>
+      </h1>
+
+      <p class="tarjeta__sub">Alguien preparó algo especial con código y mucho cariño.</p>
+
+      <button id="btnAbrir" class="boton" type="button">
+        <span class="boton__brillo"></span>
+        <span class="boton__texto">Abrir regalo</span>
+        <svg class="boton__icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+      </button>
+
+      <p class="tarjeta__tip">🔊 mejor con sonido</p>
+    </div>
+  </section>
+
+  <!-- ===================== ESCENA 3D ===================== -->
+  <main id="escena" class="escena" hidden>
+    <canvas id="lienzo3d" class="escena__lienzo"></canvas>
+
+    <!-- HUD superior -->
+    <header class="hud hud--arriba">
+      <p class="hud__para">♥ <span id="hudPara">Para ti</span> ♥</p>
+    </header>
+
+    <!-- Mensaje inferior -->
+    <footer class="hud hud--abajo">
+      <p id="mensaje" class="mensaje"></p>
+      <p id="firma" class="firma"></p>
+    </footer>
+
+    <!-- Controles -->
+    <nav class="controles" aria-label="Controles">
+      <button class="ctrl" id="btnModo"    type="button" title="Cambiar modo 3D / ASCII"><span>3D</span></button>
+      <button class="ctrl" id="btnMusica"  type="button" title="Música" aria-pressed="false">♪</button>
+      <button class="ctrl" id="btnCompartir" type="button" title="Compartir">⤴</button>
+    </nav>
+
+    <div id="aviso" class="aviso" role="status"></div>
+  </main>
+
+  <!-- Three.js desde CDN (no hay que instalar nada) -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
